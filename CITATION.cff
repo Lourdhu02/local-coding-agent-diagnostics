@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or its results table, please cite it as below."
+type: software
+title: "Local Coding Agent Diagnostics"
+abstract: >-
+  A planned command-line tool that runs coding agents such as Claude Code,
+  OpenCode and Codex against a locally served language model on about 20
+  small fixed tasks, reports which agent actions fail, names the likely
+  server-side fix, and publishes a table of results by model, quant, model
+  server and agent.
+authors:
+  - alias: Lourdhu02
+repository-code: "https://github.com/Lourdhu02/local-coding-agent-diagnostics"
+license: MIT
+keywords:
+  - coding agents
+  - local language models
+  - tool calling
+  - quants
+  - benchmark
+  - diagnostics

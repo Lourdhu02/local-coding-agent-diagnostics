@@ -1,0 +1,22 @@
+name: Documentation
+description: Something in the documentation is wrong, unclear or missing
+labels: ["type/docs", "status/needs-triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page or section
+      placeholder: docs/METHODOLOGY.md, "Repeats and variance"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional. A pull request is welcome for small fixes.

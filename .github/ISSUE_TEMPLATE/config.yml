@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Lourdhu02/local-coding-agent-diagnostics/discussions
+    about: Ask questions about the plan, the method or your setup in Discussions.
+  - name: Report a vulnerability
+    url: https://github.com/Lourdhu02/local-coding-agent-diagnostics/security/advisories/new
+    about: Report security issues privately, not in a public issue.

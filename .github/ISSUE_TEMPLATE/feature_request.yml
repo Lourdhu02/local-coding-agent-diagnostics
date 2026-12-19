@@ -1,0 +1,38 @@
+name: Feature or task proposal
+description: Propose a feature, a new task for the suite or a new server check
+labels: ["type/feature", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the out-of-scope list in ROADMAP.md first. For a new agent or model server, use "Agent or server request".
+        Please wait for the status/accepted label before writing code.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of proposal
+      options:
+        - New task for the suite
+        - New server check or likely fix
+        - Report or table change
+        - Other feature
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What failure or question does this help diagnose? Link evidence if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: For a task, give the action it tests, the prompt, and how a script would check the one right answer.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

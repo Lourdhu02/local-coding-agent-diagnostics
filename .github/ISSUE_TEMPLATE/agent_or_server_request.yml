@@ -1,0 +1,52 @@
+name: Agent or server request
+description: Ask for support for a coding agent or model server
+labels: ["type/feature", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An agent needs a headless mode that can be pointed at a local endpoint. A model server must be reachable through its network address (ADR 0003).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - Coding agent
+        - Model server
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name and link
+      placeholder: Project name and its repository or documentation URL
+    validations:
+      required: true
+  - type: textarea
+    id: headless
+    attributes:
+      label: How it runs
+      description: For an agent, the headless command and how it is pointed at a local endpoint. For a server, the API it exposes and how tool calling is configured.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: verified
+    attributes:
+      label: What you have verified
+      description: Did you run it against a local model yourself? Give versions and what happened. Say clearly if this is unverified.
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: Who would use it
+      description: Links to issues or discussions where its users hit tool-calling problems with local models help prioritise.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I can write the adapter
+        - I can test it on my setup
+        - Not at the moment

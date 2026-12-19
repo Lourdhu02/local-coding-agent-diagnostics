@@ -1,0 +1,25 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.md", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["**/*.md", ".github/workflows/docs.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  # Checks relative links between Markdown files. External URLs are not
+  # fetched (--offline), so the job does not fail on other sites' outages.
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress "./**/*.md"
+          fail: true

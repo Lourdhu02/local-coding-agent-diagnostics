@@ -1,0 +1,56 @@
+name: Bug report
+description: The tool itself behaves wrongly (not an agent or model failing a task)
+labels: ["type/bug", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An agent or model failing a task is what this tool measures, not a bug. Use "Result submission" for that.
+        A bug is the tool doing something wrong: a crash, a wrong verdict, a wrong failure category, a broken report.
+        Remove API keys, tokens, hostnames and personal paths from everything you paste. Report vulnerabilities privately (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Tool version or commit
+      placeholder: 0.1.0 or a commit hash
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the error or the wrong verdict, and the task ID if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Agent and version, model server and version, model and quant, operating system, Python version.
+      placeholder: |
+        Agent: OpenCode x.y.z
+        Server: name and version
+        Model and quant:
+        OS:
+        Python:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant output only, with secrets removed.
+      render: text

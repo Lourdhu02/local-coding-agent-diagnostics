@@ -1,0 +1,23 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas that are not yet concrete proposals. Check the out-of-scope list in ROADMAP.md first. Once an idea is agreed, it moves to an issue.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem it addresses
+      description: Which agent failure, setup question or gap in the results table does it help with?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to issues, write-ups or your own runs that show the problem is real.

@@ -1,0 +1,91 @@
+name: Result submission
+description: Share a run on your hardware, or an agent failure you observed with a local model
+labels: ["area/results", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rows enter the public table only after reproduction; see docs/RESULTS.md. Every field below is needed for that.
+        Remove API keys, tokens, hostnames and personal paths. By submitting, you agree the result data is published under the repository licence.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of submission
+      options:
+        - Run of this tool (attach the result file)
+        - Manual observation (no tool run)
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name for credit
+      description: How you want to be credited on the row. Leave blank for your GitHub username.
+  - type: textarea
+    id: model
+    attributes:
+      label: Model and quant
+      description: Exact repository or file, revision or hash, quant format and bit width, who produced the quant.
+    validations:
+      required: true
+  - type: textarea
+    id: server
+    attributes:
+      label: Model server
+      description: Name, version or commit, container image and digest if used, and full launch flags (tool-call parser, reasoning parser, chat template, context length, parallel slots, speculative decoding, prefix caching).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: agent
+    attributes:
+      label: Agent
+      description: Name, version, the headless command used and relevant configuration.
+    validations:
+      required: true
+  - type: dropdown
+    id: api_surface
+    attributes:
+      label: API surface the agent used
+      options:
+        - Anthropic Messages (/v1/messages)
+        - OpenAI Responses (/v1/responses)
+        - OpenAI Chat Completions (/v1/chat/completions)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: sampling
+    attributes:
+      label: Sampling settings
+      placeholder: temperature, top_p, top_k, max tokens, seed
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and system
+      description: Machine, accelerator, memory, number of units, driver and CUDA versions where relevant, operating system.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Tool and task suite version
+      description: Leave blank for a manual observation.
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: For a tool run, attach the result file and summarise the counts. For an observation, describe what you asked and what the agent did.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed keys, tokens, hostnames and personal paths.
+          required: true
+        - label: I have the right to share these results.
+          required: true

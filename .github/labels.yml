@@ -1,0 +1,69 @@
+# Single source of truth for repository labels.
+# Apply with the GitHub CLI as described in docs/MAINTAINING.md.
+
+- name: type/bug
+  color: d73a4a
+  description: Something does not work as documented
+- name: type/feature
+  color: a2eeef
+  description: New capability, task, agent or server
+- name: type/docs
+  color: 0075ca
+  description: Documentation only
+- name: type/chore
+  color: cfd3d7
+  description: Maintenance, dependencies or CI
+
+- name: status/needs-triage
+  color: fbca04
+  description: Not yet reviewed by a maintainer
+- name: status/needs-info
+  color: f9d0c4
+  description: Waiting on the reporter for details
+- name: status/accepted
+  color: 0e8a16
+  description: In scope; a pull request is welcome
+- name: status/blocked
+  color: b60205
+  description: Waiting on an agent, server or other outside change
+
+- name: good first issue
+  color: 7057ff
+  description: Small and well described; good for a first contribution
+- name: help wanted
+  color: 008672
+  description: Outside help is welcome
+- name: priority/high
+  color: e11d21
+  description: Blocks a release or makes results wrong
+- name: breaking-change
+  color: 5319e7
+  description: Changes CLI, result format, store schema or supported integrations
+- name: security
+  color: ee0701
+  description: Security hardening; report vulnerabilities privately
+- name: duplicate
+  color: cccccc
+  description: Same as another issue
+- name: wontfix
+  color: ffffff
+  description: Out of scope or declined, with a reason
+
+- name: area/tasks
+  color: c5def5
+  description: Task suite, fixtures and checkers
+- name: area/agents
+  color: c5def5
+  description: Agent adapters (Claude Code, OpenCode, Codex)
+- name: area/servers
+  color: c5def5
+  description: Model-server adapters and server checks
+- name: area/scoring
+  color: c5def5
+  description: Pass and fail rules, failure categories, likely fixes
+- name: area/results
+  color: c5def5
+  description: Result store, submissions and public table data
+- name: area/report
+  color: c5def5
+  description: Generated report and table page

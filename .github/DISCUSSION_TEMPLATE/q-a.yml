@@ -1,0 +1,20 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask about the plan, the method or getting an agent to work with your local model. Remove keys, tokens and private hostnames from anything you paste.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Agent and version, model server and version, model and quant, hardware. Skip if not relevant.
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you have tried
