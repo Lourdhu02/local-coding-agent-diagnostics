@@ -30,12 +30,12 @@
 | cli | [src/local_agent_doctor/cli/](../src/local_agent_doctor/cli/) | [cli.md](specs/cli.md) | Commands, options, exit codes, terminal and JSON output |
 | config | [src/local_agent_doctor/config/](../src/local_agent_doctor/config/README.md) | [cli.md](specs/cli.md), [results-format.md](specs/results-format.md) | Setup file, defaults, metadata completeness |
 | runner | [src/local_agent_doctor/runner/](../src/local_agent_doctor/runner/README.md) | [functional-spec.md](specs/functional-spec.md) | Loop over agents, tasks and repeats; limits; incomplete runs |
-| sandbox | [src/local_agent_doctor/sandbox/](../src/local_agent_doctor/sandbox/README.md) | [ADR 0008](adr/0008-container-sandbox-per-task-run.md) | Workspaces, containers, internal network, unsandboxed mode |
-| agents | [src/local_agent_doctor/agents/](../src/local_agent_doctor/agents/README.md) | [adapters.md](specs/adapters.md#agent-adapter) | One adapter per agent; event normalisation |
+| sandbox | [src/local_agent_doctor/sandbox/](../src/local_agent_doctor/sandbox/) | [ADR 0008](adr/0008-container-sandbox-per-task-run.md) | Workspaces, containers, internal network, unsandboxed mode |
+| agents | [src/local_agent_doctor/agents/](../src/local_agent_doctor/agents/) | [adapters.md](specs/adapters.md#agent-adapter) | One adapter per agent; event normalisation |
 | servers | [src/local_agent_doctor/servers/](../src/local_agent_doctor/servers/README.md) | [adapters.md](specs/adapters.md#server-adapter) | One adapter per server kind; identity, surfaces, metadata |
 | probes | [src/local_agent_doctor/probes/](../src/local_agent_doctor/probes/README.md) | [adapters.md](specs/adapters.md#probes) | Server checks and their findings |
 | tasks | [src/local_agent_doctor/tasks/](../src/local_agent_doctor/tasks/) | [task-suite.md](specs/task-suite.md) | Load and validate task definitions; suite version |
-| scoring | [src/local_agent_doctor/scoring/](../src/local_agent_doctor/scoring/README.md) | [task-suite.md](specs/task-suite.md), [METHODOLOGY.md](METHODOLOGY.md#pass-and-fail) | Checkers and outcomes |
+| scoring | [src/local_agent_doctor/scoring/](../src/local_agent_doctor/scoring/) | [task-suite.md](specs/task-suite.md), [METHODOLOGY.md](METHODOLOGY.md#pass-and-fail) | Checkers and outcomes |
 | diagnosis | [src/local_agent_doctor/diagnosis/](../src/local_agent_doctor/diagnosis/) | [METHODOLOGY.md](METHODOLOGY.md#failure-categories), [RESULTS.md](RESULTS.md#how-a-likely-fix-is-worded) | Failure categories and likely fixes |
 | store | [src/local_agent_doctor/store/](../src/local_agent_doctor/store/README.md) | [results-format.md](specs/results-format.md) | SQLite store, result file export and import |
 | report | [src/local_agent_doctor/report/](../src/local_agent_doctor/report/README.md) | [results-format.md](specs/results-format.md#public-table-schema), [RESULTS.md](RESULTS.md) | Local report and public table page |
