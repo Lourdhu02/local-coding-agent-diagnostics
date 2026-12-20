@@ -13,7 +13,7 @@ _SECRET_PATTERNS = (
     re.compile(r"\bsk-[A-Za-z0-9_-]{8,}"),
     re.compile(r"\b(?:ghp|gho|ghs|github_pat|hf|xox[abp])_[A-Za-z0-9_]{8,}"),
     re.compile(
-        r"(?i)((?:api[_-]?key|access[_-]?token|auth[_-]?token|secret|password)"
+        r"(?i)(\b(?:api[_-]?key|access[_-]?token|auth[_-]?token|token|secret|password|key)"
         r"[\"']?\s*[:=]\s*[\"']?)([^\s\"',}]{4,})"
     ),
 )
