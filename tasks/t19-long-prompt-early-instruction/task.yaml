@@ -1,0 +1,13 @@
+id: t19-long-prompt-early-instruction
+group: long-context
+title: Follow an instruction at the start of a long prompt
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: long-reference-text
+detects: [context-exceeded, prose-no-edit, empty-response]
+checks:
+  - kind: file-lines
+    path: ACKNOWLEDGED.txt
+    lines: ["checkpoint orchid 42"]

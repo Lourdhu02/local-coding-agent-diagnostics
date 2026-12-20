@@ -34,9 +34,9 @@
 | agents | [src/local_agent_doctor/agents/](../src/local_agent_doctor/agents/README.md) | [adapters.md](specs/adapters.md#agent-adapter) | One adapter per agent; event normalisation |
 | servers | [src/local_agent_doctor/servers/](../src/local_agent_doctor/servers/README.md) | [adapters.md](specs/adapters.md#server-adapter) | One adapter per server kind; identity, surfaces, metadata |
 | probes | [src/local_agent_doctor/probes/](../src/local_agent_doctor/probes/README.md) | [adapters.md](specs/adapters.md#probes) | Server checks and their findings |
-| tasks | [src/local_agent_doctor/tasks/](../src/local_agent_doctor/tasks/README.md) | [task-suite.md](specs/task-suite.md) | Load and validate task definitions; suite version |
+| tasks | [src/local_agent_doctor/tasks/](../src/local_agent_doctor/tasks/) | [task-suite.md](specs/task-suite.md) | Load and validate task definitions; suite version |
 | scoring | [src/local_agent_doctor/scoring/](../src/local_agent_doctor/scoring/README.md) | [task-suite.md](specs/task-suite.md), [METHODOLOGY.md](METHODOLOGY.md#pass-and-fail) | Checkers and outcomes |
-| diagnosis | [src/local_agent_doctor/diagnosis/](../src/local_agent_doctor/diagnosis/README.md) | [METHODOLOGY.md](METHODOLOGY.md#failure-categories), [RESULTS.md](RESULTS.md#how-a-likely-fix-is-worded) | Failure categories and likely fixes |
+| diagnosis | [src/local_agent_doctor/diagnosis/](../src/local_agent_doctor/diagnosis/) | [METHODOLOGY.md](METHODOLOGY.md#failure-categories), [RESULTS.md](RESULTS.md#how-a-likely-fix-is-worded) | Failure categories and likely fixes |
 | store | [src/local_agent_doctor/store/](../src/local_agent_doctor/store/README.md) | [results-format.md](specs/results-format.md) | SQLite store, result file export and import |
 | report | [src/local_agent_doctor/report/](../src/local_agent_doctor/report/README.md) | [results-format.md](specs/results-format.md#public-table-schema), [RESULTS.md](RESULTS.md) | Local report and public table page |
 

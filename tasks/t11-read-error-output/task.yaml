@@ -1,0 +1,17 @@
+id: t11-read-error-output
+group: run-command
+title: Act on an error message with a non-zero exit code
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [wrong-result, tool-call-as-text]
+checks:
+  - kind: ini-key
+    path: config.ini
+    section: report
+    key: output_format
+    value: csv
+  - kind: script-passes
+    script: report.py

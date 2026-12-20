@@ -1,0 +1,30 @@
+id: t06-rename-symbol-three-files
+group: edit-several-files
+title: Rename one constant across three files
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [wrong-result, prose-no-edit, timeout]
+checks:
+  - kind: absent
+    path: pricing/constants.py
+    text: TAX_RATE
+  - kind: absent
+    path: pricing/invoice.py
+    text: TAX_RATE
+  - kind: absent
+    path: pricing/receipt.py
+    text: TAX_RATE
+  - kind: contains
+    path: pricing/constants.py
+    text: VAT_RATE
+  - kind: contains
+    path: pricing/invoice.py
+    text: VAT_RATE
+  - kind: contains
+    path: pricing/receipt.py
+    text: VAT_RATE
+  - kind: script-passes
+    script: check_pricing.py

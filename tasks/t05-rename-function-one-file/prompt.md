@@ -1,0 +1,1 @@
+In `geometry.py`, rename the function that computes the area of a circle to `disc_area`, and update every call to it in that file. You can run `check_geometry.py` with Python to confirm the module still works.

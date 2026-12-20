@@ -1,0 +1,19 @@
+id: t05-rename-function-one-file
+group: edit-file
+title: Read a file to find a function, then rename it
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [prose-no-edit, wrong-result, malformed-tool-call]
+checks:
+  - kind: absent
+    path: geometry.py
+    text: circle_area
+  - kind: contains
+    path: geometry.py
+    text: disc_area(
+    count: 3
+  - kind: script-passes
+    script: check_geometry.py

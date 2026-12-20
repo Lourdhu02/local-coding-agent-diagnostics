@@ -1,0 +1,15 @@
+id: t13-mcp-many-tools
+group: call-mcp-tool
+title: Pick the right tool from sixty similar tools
+time_limit_s: 600
+turn_limit: 30
+mcp: many-tools
+subagents: false
+generator: record-lookup
+detects: [tool-call-as-text, malformed-tool-call, unknown-tool, context-exceeded]
+checks:
+  - kind: mcp-called
+    tool: lookup_warehouse_record
+  - kind: answer
+    path: answer.txt
+    fact: record_value

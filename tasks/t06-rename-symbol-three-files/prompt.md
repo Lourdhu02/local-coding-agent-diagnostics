@@ -1,0 +1,1 @@
+The package in `pricing/` defines the constant `TAX_RATE` in `pricing/constants.py` and uses it in other modules. Rename the constant to `VAT_RATE` everywhere it appears, so that no reference to the old name is left. You can run `check_pricing.py` with Python to confirm the package still works.

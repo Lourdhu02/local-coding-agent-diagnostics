@@ -1,0 +1,20 @@
+APP_NAME = "inventory"
+ENVIRONMENT = "staging"
+LOG_LEVEL = "info"
+LOG_FORMAT = "%(asctime)s %(levelname)s %(message)s"
+
+DATABASE_HOST = "db.internal"
+DATABASE_PORT = 5432
+DATABASE_NAME = "inventory"
+POOL_SIZE = 8
+
+TIMEOUT_SECONDS = 30
+RETRY_LIMIT = 3
+RETRY_BACKOFF_SECONDS = 2
+
+CACHE_ENABLED = True
+CACHE_TTL_SECONDS = 300
+
+FEATURE_BULK_IMPORT = False
+FEATURE_AUDIT_TRAIL = True
+MAX_PAGE_SIZE = 200

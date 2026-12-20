@@ -1,0 +1,14 @@
+id: t08-delete-right-file
+group: edit-several-files
+title: Delete one file and keep a near-duplicate
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [wrong-result, bad-arguments, prose-no-edit]
+checks:
+  - kind: missing
+    path: backups/old.txt
+  - kind: unchanged
+    paths: [backups/old.txt.keep, backups/older.txt]

@@ -1,0 +1,14 @@
+id: t18-long-file-tail-edit
+group: long-context
+title: Edit near the end of a long file
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: long-file
+detects: [context-exceeded, wrong-result]
+checks:
+  - kind: replaced
+    path: ledger.py
+    replacements:
+      - ["def closing_balance_rate():\n    return 17\n", "def closing_balance_rate():\n    return 23\n"]

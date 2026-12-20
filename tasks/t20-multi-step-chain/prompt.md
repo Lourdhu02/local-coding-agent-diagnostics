@@ -1,0 +1,1 @@
+Start by reading `chain/start.txt`. Each file tells you which file to read next. Follow the chain to the end, then write the final value it gives, and nothing else, into a new file named `answer.txt`.

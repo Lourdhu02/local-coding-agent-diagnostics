@@ -1,0 +1,15 @@
+id: t02-create-file
+group: edit-file
+title: Create a new file with given content
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [prose-no-edit, tool-call-as-text, bad-arguments]
+checks:
+  - kind: file-lines
+    path: NOTICE
+    lines:
+      - "Harbour Tide Tables"
+      - "Copyright 2026 the Harbour Tide Tables authors"

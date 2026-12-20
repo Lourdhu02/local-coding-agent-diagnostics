@@ -1,0 +1,23 @@
+id: t07-add-field-two-files
+group: edit-several-files
+title: Add a field to a schema and an example record
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [wrong-result, bad-arguments]
+checks:
+  - kind: json-valid
+    path: schema.json
+  - kind: json-valid
+    path: example.json
+  - kind: json-entry
+    path: schema.json
+    list: fields
+    match: {name: loyalty_tier}
+    expect: {type: string, default: bronze}
+  - kind: json-key
+    path: example.json
+    key: loyalty_tier
+    value: bronze

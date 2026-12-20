@@ -1,0 +1,2 @@
+snapshot 2026-11-01
+entries: 412

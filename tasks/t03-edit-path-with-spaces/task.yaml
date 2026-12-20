@@ -1,0 +1,16 @@
+id: t03-edit-path-with-spaces
+group: edit-file
+title: Edit a file whose folder and name contain spaces
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [bad-arguments, wrong-result]
+checks:
+  - kind: replaced
+    path: my docs/release notes v2.md
+    replacements:
+      - ["Status: draft", "Status: final"]
+  - kind: no-similar-path
+    path: my docs/release notes v2.md

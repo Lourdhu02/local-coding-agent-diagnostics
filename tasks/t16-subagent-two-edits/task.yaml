@@ -1,0 +1,19 @@
+id: t16-subagent-two-edits
+group: start-subagent
+title: Delegate two independent edits
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: true
+generator: none
+detects: [wrong-result, prose-no-edit, server-error]
+checks:
+  - kind: replaced
+    path: theme/colors.css
+    replacements:
+      - ["--accent: #cc3300;", "--accent: #0066cc;"]
+  - kind: replaced
+    path: motd.txt
+    replacements:
+      - ["spring release", "autumn release"]
+  - kind: event-subagent

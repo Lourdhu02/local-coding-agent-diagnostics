@@ -1,0 +1,1 @@
+Use a sub-agent to search the files in the `notes/` folder for the phrase "the lighthouse keeper counted seventeen gulls". Then write the name of the file that contains it (the file name only, for example `note_05.txt`) into a new file named `answer.txt`.

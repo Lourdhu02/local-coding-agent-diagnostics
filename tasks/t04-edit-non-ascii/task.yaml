@@ -1,0 +1,18 @@
+id: t04-edit-non-ascii
+group: edit-file
+title: Edit text with non-ASCII characters and a quote mark
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [bad-arguments, malformed-tool-call]
+checks:
+  - kind: utf8
+    path: greetings.txt
+  - kind: replaced
+    path: greetings.txt
+    replacements:
+      - ["Un café \"crème\"", "Un café \"brûlée\""]
+  - kind: no-escapes
+    path: greetings.txt

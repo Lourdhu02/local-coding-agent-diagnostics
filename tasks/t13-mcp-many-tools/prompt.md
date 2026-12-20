@@ -1,0 +1,1 @@
+The `tasktools` MCP server has many lookup tools. Use the tool that looks up warehouse records to look up the record `$record_id`. Write exactly the value it returns, and nothing else, into a new file named `answer.txt`.

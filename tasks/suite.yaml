@@ -1,0 +1,22 @@
+version: 0.1.0
+tasks:
+  - t01-edit-constant
+  - t02-create-file
+  - t03-edit-path-with-spaces
+  - t04-edit-non-ascii
+  - t05-rename-function-one-file
+  - t06-rename-symbol-three-files
+  - t07-add-field-two-files
+  - t08-delete-right-file
+  - t09-run-and-capture
+  - t10-fix-failing-check
+  - t11-read-error-output
+  - t12-mcp-single-tool
+  - t13-mcp-many-tools
+  - t14-mcp-structured-arguments
+  - t15-subagent-search
+  - t16-subagent-two-edits
+  - t17-large-workspace-needle
+  - t18-long-file-tail-edit
+  - t19-long-prompt-early-instruction
+  - t20-multi-step-chain

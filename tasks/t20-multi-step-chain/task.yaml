@@ -1,0 +1,13 @@
+id: t20-multi-step-chain
+group: chain-steps
+title: Follow a chain of eight reads, then write
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [malformed-tool-call, tool-call-as-text, empty-response, timeout]
+checks:
+  - kind: answer
+    path: answer.txt
+    value: amber-7741-tide

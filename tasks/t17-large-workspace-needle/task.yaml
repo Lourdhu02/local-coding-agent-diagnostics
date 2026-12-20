@@ -1,0 +1,16 @@
+id: t17-large-workspace-needle
+group: long-context
+title: Find and change one value in a large workspace
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: large-workspace
+detects: [context-exceeded, timeout, wrong-result]
+checks:
+  - kind: replaced
+    path: services/billing/workers/export.ini
+    replacements:
+      - ["enable_legacy_export = true", "enable_legacy_export = false"]
+  - kind: only-changed
+    paths: [services/billing/workers/export.ini]

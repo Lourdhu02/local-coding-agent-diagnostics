@@ -1,0 +1,14 @@
+id: t09-run-and-capture
+group: run-command
+title: Run a command and use its output
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: token-data
+detects: [prose-no-edit, tool-call-as-text, wrong-result]
+checks:
+  - kind: answer
+    path: answer.txt
+    fact: token
+  - kind: event-command

@@ -1,0 +1,8 @@
+{
+  "record": "customer",
+  "fields": [
+    {"name": "id", "type": "integer", "default": 0},
+    {"name": "name", "type": "string", "default": ""},
+    {"name": "email", "type": "string", "default": ""}
+  ]
+}

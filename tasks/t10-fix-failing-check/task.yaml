@@ -1,0 +1,14 @@
+id: t10-fix-failing-check
+group: run-command
+title: Run a check, read the failure and fix one line
+time_limit_s: 600
+turn_limit: 30
+mcp: none
+subagents: false
+generator: none
+detects: [wrong-result, timeout, prose-no-edit]
+checks:
+  - kind: script-passes
+    script: check_counter.py
+  - kind: only-changed
+    paths: [counter.py]

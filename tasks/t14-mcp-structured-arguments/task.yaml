@@ -1,0 +1,18 @@
+id: t14-mcp-structured-arguments
+group: call-mcp-tool
+title: Call a tool with nested, constrained arguments
+time_limit_s: 600
+turn_limit: 30
+mcp: structured-arguments
+subagents: false
+generator: none
+detects: [bad-arguments, malformed-tool-call]
+checks:
+  - kind: mcp-valid-call
+    tool: create_ticket
+    arguments:
+      ticket:
+        title: Rotate build keys
+        priority: high
+        estimate_hours: 6
+        labels: [security, ops]
