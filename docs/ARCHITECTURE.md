@@ -37,7 +37,7 @@
 | tasks | [src/local_agent_doctor/tasks/](../src/local_agent_doctor/tasks/) | [task-suite.md](specs/task-suite.md) | Load and validate task definitions; suite version |
 | scoring | [src/local_agent_doctor/scoring/](../src/local_agent_doctor/scoring/) | [task-suite.md](specs/task-suite.md), [METHODOLOGY.md](METHODOLOGY.md#pass-and-fail) | Checkers and outcomes |
 | diagnosis | [src/local_agent_doctor/diagnosis/](../src/local_agent_doctor/diagnosis/) | [METHODOLOGY.md](METHODOLOGY.md#failure-categories), [RESULTS.md](RESULTS.md#how-a-likely-fix-is-worded) | Failure categories and likely fixes |
-| store | [src/local_agent_doctor/store/](../src/local_agent_doctor/store/README.md) | [results-format.md](specs/results-format.md) | SQLite store, result file export and import |
+| store | [src/local_agent_doctor/store/](../src/local_agent_doctor/store/) | [results-format.md](specs/results-format.md) | SQLite store, result file export and import |
 | report | [src/local_agent_doctor/report/](../src/local_agent_doctor/report/README.md) | [results-format.md](specs/results-format.md#public-table-schema), [RESULTS.md](RESULTS.md) | Local report and public table page |
 
 Other top-level folders:
