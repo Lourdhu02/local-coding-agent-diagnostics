@@ -10,6 +10,7 @@ from fake_process_support import FakeRunner
 from fake_server_support import json_response, routed_transport
 from fake_tool_support import FakeChatTool
 
+from local_agent_doctor.agents.registry import adapter_for_surface
 from local_agent_doctor.exit_codes import ExitCode
 from local_agent_doctor.runner.session import (
     Environment,
@@ -19,10 +20,12 @@ from local_agent_doctor.runner.session import (
     probe_session,
     run_session,
 )
+from local_agent_doctor.servers.surfaces import ApiSurface
 from local_agent_doctor.store.records import RunStatus, SandboxMode
 from local_agent_doctor.store.sqlite_store import Store
 from local_agent_doctor.tasks.locate import default_tasks_root
 
+RESPONSES_TOOL = adapter_for_surface(ApiSurface.OPENAI_RESPONSES).agent_id
 CHAT_REPLY = {
     "choices": [
         {
@@ -138,7 +141,7 @@ def test_container_run_builds_container_commands(tmp_path: Path) -> None:
         ({"repeats": 0}, None, ExitCode.USAGE),
         ({"sampling": ("colour=1",)}, None, ExitCode.USAGE),
         ({"server": ServerOptions("not-a-url")}, None, ExitCode.USAGE),
-        ({"agents": ("codex",)}, None, ExitCode.NO_AGENT),
+        ({"agents": (RESPONSES_TOOL,)}, None, ExitCode.NO_AGENT),
         ({"sandbox": SandboxMode.CONTAINER}, None, ExitCode.SANDBOX),
         ({}, "unreachable", ExitCode.SERVER),
         ({}, "no-surface", ExitCode.SERVER),
