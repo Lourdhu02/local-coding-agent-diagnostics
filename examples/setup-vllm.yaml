@@ -1,0 +1,24 @@
+model_name: qwen3-coder-30b-a3b-instruct-fp8
+model_repo: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8
+model_revision: main
+quant_format: FP8
+quant_bits: 8
+quant_producer: Qwen
+server_kind: vllm
+server_image: vllm/vllm-openai
+launch_flags:
+  tool_call_parser: qwen3_coder
+  reasoning_parser: none
+  chat_template: model default
+  context_length: 131072
+  slots: 4
+  speculative_decoding: false
+  prefix_caching: true
+  kv_cache_type: auto
+  parallelism: tensor 1
+machine: DGX Spark
+accelerator: GB10
+memory_gb: 128
+units: 1
+interconnect: none
+submitter: your-name

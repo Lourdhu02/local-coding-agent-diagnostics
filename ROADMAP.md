@@ -26,24 +26,24 @@ This comes first because every later step depends on it. Agent facts are in [doc
 
 ## Milestone 2: task suite and runner
 
-- [ ] The 20 tasks in [docs/specs/task-suite.md](docs/specs/task-suite.md), in seven groups: edit a file, edit several files, run a command, call an MCP tool, start a sub-agent, handle a long context, chain several steps.
-- [ ] Each task runs in a fresh container and workspace and is checked by a deterministic checker.
-- [ ] Failures are sorted into the categories in [docs/METHODOLOGY.md](docs/METHODOLOGY.md#failure-categories).
+- [x] The 20 tasks in [docs/specs/task-suite.md](docs/specs/task-suite.md), in seven groups: edit a file, edit several files, run a command, call an MCP tool, start a sub-agent, handle a long context, chain several steps.
+- [ ] Each task runs in a fresh container and workspace and is checked by a deterministic checker. The code and checkers exist; a real container run is still needed.
+- [x] Failures are sorted into the categories in [docs/METHODOLOGY.md](docs/METHODOLOGY.md#failure-categories).
 
 ## Milestone 3: probes
 
 Specified in [docs/specs/adapters.md](docs/specs/adapters.md#probes). Deeper server testing is left to tool-eval-bench.
 
-- [ ] API surfaces served, with a suggested fix.
-- [ ] Structured tool calls on each surface, and with many tools, with a suggested fix.
-- [ ] Context limit, with a suggested fix.
-- [ ] Parallel slots, with a suggested fix.
-- [ ] Reasoning output (empty replies), with a suggested fix.
+- [x] API surfaces served, with a suggested fix.
+- [x] Structured tool calls on each surface, and with many tools, with a suggested fix.
+- [x] Context limit, with a suggested fix.
+- [x] Parallel slots, with a suggested fix.
+- [x] Reasoning output (empty replies), with a suggested fix.
 
 ## Milestone 4: results and report
 
-- [ ] Results stored in SQLite in the format in [docs/specs/results-format.md](docs/specs/results-format.md), with the API surface per task outcome, reusing the result store from the sibling vlm-object-detection-benchmark project ([ADR 0004](docs/adr/0004-share-components-with-vlm-benchmark.md)).
-- [ ] A generated table page (heatmap).
+- [ ] Results stored in SQLite in the format in [docs/specs/results-format.md](docs/specs/results-format.md), with the API surface per task outcome, reusing the result store from the sibling vlm-object-detection-benchmark project ([ADR 0004](docs/adr/0004-share-components-with-vlm-benchmark.md)). The store is written in this repository; sharing it is still open.
+- [x] A generated table page (heatmap).
 
 ## Milestone 5: v0.1.0 (launch, week 29)
 

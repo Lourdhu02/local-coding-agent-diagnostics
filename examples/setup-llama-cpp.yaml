@@ -1,0 +1,22 @@
+model_name: qwen3-coder-30b-a3b-instruct
+model_repo: unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF
+model_revision: main
+quant_format: GGUF Q4_K_M
+quant_bits: 4
+quant_producer: unsloth
+server_kind: llama-cpp
+launch_flags:
+  tool_call_parser: jinja
+  reasoning_parser: none
+  chat_template: built in to the GGUF file
+  context_length: 65536
+  slots: 2
+  speculative_decoding: false
+  prefix_caching: true
+  kv_cache_type: q8_0
+  parallelism: single GPU
+machine: workstation
+accelerator: example GPU
+memory_gb: 64
+units: 1
+submitter: your-name

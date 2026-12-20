@@ -1,6 +1,6 @@
 # Architecture
 
-**Status: Proposed.** No code exists. This describes the intended design from [PLAN.md](../PLAN.md), updated after the research of 18 December 2026 ([docs/research/](research/README.md)). Behaviour is specified in [docs/specs/](specs/README.md). Decisions are in [adr/](adr/README.md); open questions are at the end.
+**Status: Implemented, not yet run against real tools or servers.** Every module below exists in `src/local_agent_doctor/` and is tested with generated data, fake processes and mocked HTTP. The design comes from [PLAN.md](../PLAN.md), updated after the research of 18 December 2026 ([docs/research/](research/README.md)). Behaviour is specified in [docs/specs/](specs/README.md). Decisions are in [adr/](adr/README.md); open questions are at the end.
 
 ## Constraints
 
@@ -62,6 +62,17 @@ Each agent reaches the server through a different endpoint family ([technical-ag
 | OpenCode | OpenAI Chat Completions | yes | yes | yes |
 
 Sources: [technical-servers-tool-calling.md](research/technical-servers-tool-calling.md). The surface is stored with every task outcome and is a column in the table, because a failure can sit in a server's conversion layer rather than in the model.
+
+## Implementation notes
+
+- **Adapters by API surface.** Each tool adapter declares its surface and capabilities: MCP support, sub-agent support, turn limit. Tasks a tool cannot do are recorded as `not-supported` without starting it. Adapters build the command line, environment and config files for one task run and turn the tool's JSON event stream into the normalised event log in [adapters.md](specs/adapters.md#agent-adapter).
+- **Sandbox protocol.** The runner talks to a `Sandbox` with `open`, `view`, `run_agent`, `run_python` and `close`. `ContainerSandbox` builds Docker or Podman command lines; `HostSandbox` is `--sandbox none`. A Harbor-backed sandbox could implement the same protocol if [ADR 0010](adr/0010-evaluate-harbor-as-runner.md) is accepted.
+- **Container network.** Each run creates an internal network and a small relay container joined to it under the alias `model-server`, which forwards to the real server address (through `host.docker.internal` when the server is on the host). Task containers join only that network. They run with all capabilities dropped, `no-new-privileges` and a process limit.
+- **What is mounted.** The task workspace, a per-run folder for the tool's config and logs, and the read-only shared assets with the test MCP server. Check scripts run in a second container with `--network none`.
+- **Keys.** Passed to the container with `-e NAME`, so the value never appears on a command line, and never written to the store.
+- **Checks.** Each task's `task.yaml` lists declarative checks from a fixed registry. Every task has known-correct and known-wrong final workspaces under `tasks/<task>/expected/`, replayed through the checks in the test suite.
+- **Classification.** Failure categories are tried in the order in [METHODOLOGY.md](METHODOLOGY.md#failure-categories); the first that matches the event log and checker evidence wins.
+- **Store.** SQLite with a schema version and a migration table, plus one JSON Lines event log per task run in a folder next to the database. Result files are zip archives with a manifest of what was removed.
 
 ## Security boundaries
 

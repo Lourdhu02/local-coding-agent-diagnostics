@@ -1,11 +1,19 @@
 # examples
 
-Example inputs and outputs for users. Nothing here yet.
+Example setup files for `--setup`. They hold the fields the tool cannot read from the server: model repository and revision, quant details, launch flags and hardware ([cli.md](../docs/specs/cli.md#common-options)).
 
-Will hold:
+| File | Server |
+|---|---|
+| [setup-vllm.yaml](setup-vllm.yaml) | vLLM on one DGX Spark |
+| [setup-llama-cpp.yaml](setup-llama-cpp.yaml) | llama.cpp |
+| [setup-ollama.yaml](setup-ollama.yaml) | Ollama |
 
-- setup files for common servers, with every launch flag the run must record: vLLM on one and two DGX Spark units, llama.cpp, Ollama ([cli.md](../docs/specs/cli.md#common-options));
-- a sample result file and a sample local report, made from a real run once one exists;
-- planned command lines, one per common case.
+Copy one, change every value to match your setup, then pass it to `probe` or `run`:
 
-Rules: example setup files contain no keys and no real hostnames; use `127.0.0.1` and placeholder names. Examples are checked against the current spec in each release ([RELEASES.md](../docs/RELEASES.md#release-checklist)).
+```sh
+local-agent-doctor run --server http://127.0.0.1:8000 --setup setup-vllm.yaml
+```
+
+Server kind, server version, context length and slots are read from the server when it reports them; values in the file take precedence for launch flags. Operating system fields are filled in by the tool. A run with any required field missing is marked incomplete and is not accepted into the public table.
+
+Rules: setup files contain no keys and no real hostnames. The tool refuses a setup file with a field whose name looks like a key, token, secret or password. A sample result file and report will be added once a real run exists.

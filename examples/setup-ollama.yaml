@@ -1,0 +1,22 @@
+model_name: qwen3-coder:30b
+model_repo: Qwen/Qwen3-Coder-30B-A3B-Instruct
+model_revision: main
+quant_format: GGUF Q4_K_M
+quant_bits: 4
+quant_producer: Ollama library
+server_kind: ollama
+launch_flags:
+  tool_call_parser: built in
+  reasoning_parser: built in
+  chat_template: Modelfile default
+  context_length: 65536
+  slots: 1
+  speculative_decoding: false
+  prefix_caching: true
+  kv_cache_type: f16
+  parallelism: single GPU
+machine: laptop
+accelerator: example GPU
+memory_gb: 32
+units: 1
+submitter: your-name

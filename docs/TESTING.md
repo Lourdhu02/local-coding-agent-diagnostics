@@ -1,10 +1,10 @@
 # Testing
 
-**Status: Planned.** There are no tests yet because there is no code. This describes what tests the project will expect. Commands are in [DEVELOPMENT.md](DEVELOPMENT.md).
+**Status: In use.** Unit, fixture and golden-file tests exist and run in CI. No integration run has been done yet. Commands are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 The tool's value is that its pass and fail verdicts can be trusted. Most testing effort goes into the code that decides those verdicts: task checkers, failure classification and server checks.
 
-Tests will live under [tests/](../tests/README.md): `unit/`, `fixtures/`, `golden/` and `integration/`. Expected workspaces for each task live with the task under [tasks/](../tasks/README.md).
+Tests live under [tests/](../tests/README.md): `unit/`, `fixtures/`, `golden/` and `integration/`. Expected workspaces for each task live with the task under [tasks/](../tasks/README.md).
 
 ## Kinds of test
 

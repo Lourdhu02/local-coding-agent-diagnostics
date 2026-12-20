@@ -4,7 +4,7 @@ Run coding agents against your own model server on about 20 small fixed tasks, s
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-> **Status: pre-release.** There is no code and no published package yet. Everything under "What v0.1 will do" and "Planned usage" is planned and may change. No results in this repository are measurements yet.
+> **Status: implemented, not yet run against real tools or servers.** Version 0.1.0.dev0 has all eight commands, the 20 tasks, the server checks, the result store and the report. It is tested only with generated data, fake processes and mocked HTTP. The package is not on PyPI yet, and no result in this repository is a measurement.
 
 ## The problem
 
@@ -34,19 +34,36 @@ Claude Code with non-Claude models is a configuration Anthropic does not support
 
 The tool talks to the model server only through its address, so it should run anywhere Docker, the agent and the server run, not only on DGX Spark.
 
-## Planned usage
+## Usage
 
-Not available yet. The proposed package and command name is `local-agent-doctor` ([ADR 0009](docs/adr/0009-package-name-local-agent-doctor.md)); commands are specified in [docs/specs/cli.md](docs/specs/cli.md). The intended flow:
+The package and command name is `local-agent-doctor` ([ADR 0009](docs/adr/0009-package-name-local-agent-doctor.md)). Commands, options and exit codes are in [docs/specs/cli.md](docs/specs/cli.md).
 
-1. Install the package with one command from PyPI (planned: `uv tool install local-agent-doctor`).
-2. Run the probes against your model server's address.
-3. Run the task suite for the agents installed on your machine. Each task runs in a throwaway container and workspace.
-4. Read the report: which actions failed, the failure category, and the likely fix for your server settings.
-5. Optionally export your run and submit it to the public table.
+Install from the repository until the first PyPI release (planned: `uv tool install local-agent-doctor`):
+
+```sh
+uv tool install git+https://github.com/Lourdhu02/local-coding-agent-diagnostics
+```
+
+Then, with a model server listening on port 8000:
+
+```sh
+local-agent-doctor tasks                                  # list the 20 tasks and their groups
+local-agent-doctor agents                                 # which supported tools are installed
+local-agent-doctor probe --server http://127.0.0.1:8000   # server checks and likely fixes
+local-agent-doctor run --server http://127.0.0.1:8000 --setup examples/setup-vllm.yaml
+local-agent-doctor report                                 # HTML report for the latest run
+local-agent-doctor export                                 # result file with personal data removed
+```
+
+`run` probes the server, then runs every selected task for every selected tool, three times by default. Use `--agent` and `--task` (a task id, a number such as `t03`, or a group such as `edit-file`) to narrow it. Results go to a SQLite store in your user data folder, or the file given with `--store`.
+
+Each task runs in its own container on an internal network that reaches only the model server, so `run` needs Docker or Podman and an image with the tools and `python3` installed. The default image named by `--image` is not published yet; pass your own with `--image REF`. `--sandbox none` runs the tools directly on your machine instead; it prints a warning, and such runs are not accepted into the public table. If your server needs a key, set `LOCAL_AGENT_DOCTOR_API_KEY`; it is passed to the tool by name and never stored. Example setup files are in [examples/](examples/README.md).
 
 ## How to help now
 
-There is no code to review yet, but these help shape v0.1:
+The code has not been run against real tools or servers yet. These help most:
+
+- **Try a run.** Run `probe` and one task group against your server and open an issue with what happened, especially when the tool's verdict looks wrong.
 
 - **Report a failure you have seen.** Agent, model, quant, server and their versions, and what went wrong. Open a [result submission](https://github.com/Lourdhu02/local-coding-agent-diagnostics/issues/new/choose) and choose "Manual observation".
 - **Check headless mode.** Whether Codex (`codex exec`) completes a file edit against llama.cpp's or vLLM's `/v1/responses` endpoint is unconfirmed. A reproducible yes or no is valuable.

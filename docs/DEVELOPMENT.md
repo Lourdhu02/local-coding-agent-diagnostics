@@ -1,6 +1,6 @@
 # Development
 
-There is no package yet. The commands below apply once `pyproject.toml` and `uv.lock` exist; until then the CI workflow skips every Python job. Tooling is recorded in [ADR 0006](adr/0006-python-tooling-and-release-pipeline.md).
+The package is `local-agent-doctor`, in `src/local_agent_doctor/`, built with hatchling and locked in `uv.lock`. Tooling is recorded in [ADR 0006](adr/0006-python-tooling-and-release-pipeline.md).
 
 ## Prerequisites
 
@@ -30,7 +30,17 @@ uv run mypy .
 uv run pytest
 ```
 
-To fix formatting and safe lint issues: `uv run ruff format .` then `uv run ruff check --fix .`. To check the package builds: `uv build`.
+To fix formatting and safe lint issues: `uv run ruff format .` then `uv run ruff check --fix .`. To check the package builds: `uv build`. The wheel includes the `tasks/` folder as `local_agent_doctor/suite`.
+
+## Running from a checkout
+
+```sh
+uv run local-agent-doctor --help
+uv run local-agent-doctor tasks
+uv run local-agent-doctor probe --server http://127.0.0.1:8000 --store scratch.sqlite
+```
+
+Use `--store` with a throwaway file while developing so the store in your user data folder stays clean. Tests never start a tool, a container, a model server or a network request: they use the fake process runner in `tests/fixtures/fake_process_support.py`, the fake tool in `tests/fixtures/fake_tool_support.py` and `httpx.MockTransport` routes from `tests/fixtures/fake_server_support.py`.
 
 Integration runs against real agents and a real model server are not part of CI, because CI has no model server. Describe any integration run you did in the pull request, with the metadata listed in [METHODOLOGY.md](METHODOLOGY.md). Never point a test at a cloud endpoint with a real API key.
 
