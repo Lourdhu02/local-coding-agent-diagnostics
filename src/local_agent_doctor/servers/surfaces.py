@@ -1,4 +1,5 @@
 import json
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -6,6 +7,12 @@ from typing import Any
 
 MESSAGES_API_VERSION = "2023-06-01"
 PLACEHOLDER_KEY = "local-agent-doctor"
+
+TOOL_TEXT_PATTERN = re.compile(
+    r"<tool_call>|<\|tool_call|\[TOOL_CALLS\]|<function=|<invoke\b|<\|python_tag\|>|"
+    r"\"name\"\s*:\s*\"[^\"]+\"\s*,\s*\"(?:arguments|parameters|input)\"\s*:",
+    re.IGNORECASE,
+)
 
 
 class ApiSurface(StrEnum):

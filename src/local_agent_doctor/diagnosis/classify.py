@@ -6,16 +6,11 @@ from local_agent_doctor.agents.events import EndReason, Event, EventLog, ToolSta
 from local_agent_doctor.diagnosis.categories import Category
 from local_agent_doctor.process import ProcessResult
 from local_agent_doctor.scoring.checker import CheckReport
+from local_agent_doctor.servers.surfaces import TOOL_TEXT_PATTERN
 
 CONTEXT_PATTERN = re.compile(
     r"context length|context window|maximum context|context size|too many tokens|"
     r"prompt is too long|exceeds? the (?:available )?context|n_ctx|truncat",
-    re.IGNORECASE,
-)
-
-TOOL_TEXT_PATTERN = re.compile(
-    r"<tool_call>|<\|tool_call|\[TOOL_CALLS\]|<function=|<invoke\b|<\|python_tag\|>|"
-    r"\"name\"\s*:\s*\"[^\"]+\"\s*,\s*\"(?:arguments|parameters|input)\"\s*:",
     re.IGNORECASE,
 )
 
