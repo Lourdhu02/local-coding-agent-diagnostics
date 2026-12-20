@@ -65,11 +65,11 @@ class SessionError(Exception):
         self.message = message
 
 
-def _utc_now() -> datetime:
+def utc_now() -> datetime:
     return datetime.now(UTC)
 
 
-def _new_id() -> str:
+def random_id() -> str:
     return uuid.uuid4().hex[:16]
 
 
@@ -80,8 +80,8 @@ class Environment:
     transport: httpx.BaseTransport | None = None
     which: Callable[[str], str | None] = shutil.which
     environ: Mapping[str, str] = field(default_factory=dict)
-    now: Callable[[], datetime] = _utc_now
-    new_id: Callable[[], str] = _new_id
+    now: Callable[[], datetime] = utc_now
+    new_id: Callable[[], str] = random_id
     work_root: Path | None = None
 
 
