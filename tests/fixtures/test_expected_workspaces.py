@@ -1,9 +1,18 @@
 from pathlib import Path
 
 import pytest
-from expected_cases import ExpectedCase, iter_cases, load_default_suite, prepare_case
+from expected_cases import (
+    ExpectedCase,
+    case_process,
+    iter_cases,
+    load_default_suite,
+    prepare_case,
+)
 
+from local_agent_doctor.diagnosis.categories import Category
 from local_agent_doctor.scoring.checker import run_checks
+from local_agent_doctor.scoring.outcomes import Outcome
+from local_agent_doctor.scoring.verdict import judge
 from local_agent_doctor.tasks.definition import TaskDefinition
 
 SUITE = load_default_suite()
@@ -15,6 +24,18 @@ def test_checker_verdict_matches_expected_workspace(case: ExpectedCase, tmp_path
     _, context = prepare_case(case, tmp_path / "case")
     report = run_checks(case.task, context)
     assert report.passed is case.passes, report.summary
+    verdict = judge(case_process(case), context.events, report)
+    if case.passes:
+        assert verdict.outcome is Outcome.PASS
+    else:
+        assert verdict.outcome is Outcome.FAIL
+        assert verdict.category == case.category, verdict.evidence
+
+
+def test_every_category_is_produced_by_some_expected_case() -> None:
+    produced = {case.category for case in CASES if case.category}
+    expected = {category.value for category in Category} - {"agent-crash"}
+    assert expected <= produced
 
 
 @pytest.mark.parametrize("task", SUITE.tasks, ids=[task.number for task in SUITE.tasks])

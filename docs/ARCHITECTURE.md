@@ -33,7 +33,7 @@
 | sandbox | [src/local_agent_doctor/sandbox/](../src/local_agent_doctor/sandbox/) | [ADR 0008](adr/0008-container-sandbox-per-task-run.md) | Workspaces, containers, internal network, unsandboxed mode |
 | agents | [src/local_agent_doctor/agents/](../src/local_agent_doctor/agents/) | [adapters.md](specs/adapters.md#agent-adapter) | One adapter per agent; event normalisation |
 | servers | [src/local_agent_doctor/servers/](../src/local_agent_doctor/servers/README.md) | [adapters.md](specs/adapters.md#server-adapter) | One adapter per server kind; identity, surfaces, metadata |
-| probes | [src/local_agent_doctor/probes/](../src/local_agent_doctor/probes/README.md) | [adapters.md](specs/adapters.md#probes) | Server checks and their findings |
+| probes | [src/local_agent_doctor/probes/](../src/local_agent_doctor/probes/) | [adapters.md](specs/adapters.md#probes) | Server checks and their findings |
 | tasks | [src/local_agent_doctor/tasks/](../src/local_agent_doctor/tasks/) | [task-suite.md](specs/task-suite.md) | Load and validate task definitions; suite version |
 | scoring | [src/local_agent_doctor/scoring/](../src/local_agent_doctor/scoring/) | [task-suite.md](specs/task-suite.md), [METHODOLOGY.md](METHODOLOGY.md#pass-and-fail) | Checkers and outcomes |
 | diagnosis | [src/local_agent_doctor/diagnosis/](../src/local_agent_doctor/diagnosis/) | [METHODOLOGY.md](METHODOLOGY.md#failure-categories), [RESULTS.md](RESULTS.md#how-a-likely-fix-is-worded) | Failure categories and likely fixes |
