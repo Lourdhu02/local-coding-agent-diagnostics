@@ -27,7 +27,7 @@
 
 | Module | Folder | Spec it implements | Responsibility |
 |---|---|---|---|
-| cli | [src/local_agent_doctor/cli/](../src/local_agent_doctor/cli/README.md) | [cli.md](specs/cli.md) | Commands, options, exit codes, terminal and JSON output |
+| cli | [src/local_agent_doctor/cli/](../src/local_agent_doctor/cli/) | [cli.md](specs/cli.md) | Commands, options, exit codes, terminal and JSON output |
 | config | [src/local_agent_doctor/config/](../src/local_agent_doctor/config/README.md) | [cli.md](specs/cli.md), [results-format.md](specs/results-format.md) | Setup file, defaults, metadata completeness |
 | runner | [src/local_agent_doctor/runner/](../src/local_agent_doctor/runner/README.md) | [functional-spec.md](specs/functional-spec.md) | Loop over agents, tasks and repeats; limits; incomplete runs |
 | sandbox | [src/local_agent_doctor/sandbox/](../src/local_agent_doctor/sandbox/README.md) | [ADR 0008](adr/0008-container-sandbox-per-task-run.md) | Workspaces, containers, internal network, unsandboxed mode |
