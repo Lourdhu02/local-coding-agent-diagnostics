@@ -1,0 +1,3 @@
+{"type": "thread.started", "thread_id": "t1"}
+{"type": "turn.started"}
+{"type": "turn.failed", "error": {"message": "unexpected status 400 Bad Request: unsupported parameter: include"}}

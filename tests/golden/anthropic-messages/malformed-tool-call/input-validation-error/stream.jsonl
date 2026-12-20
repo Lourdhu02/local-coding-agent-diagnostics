@@ -1,0 +1,5 @@
+{"type": "system", "subtype": "init", "model": "qwen3-coder", "tools": ["Bash", "Edit"], "mcp_servers": []}
+{"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "toolu_1", "name": "Edit", "input": {"file_path": "/workspace/settings.py"}}]}, "parent_tool_use_id": null}
+{"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": "toolu_1", "content": "<tool_use_error>InputValidationError: Edit failed due to the following issue: The required parameter `old_string` is missing</tool_use_error>", "is_error": true}]}, "parent_tool_use_id": null}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "The edit failed."}]}, "parent_tool_use_id": null}
+{"type": "result", "subtype": "success", "is_error": false, "result": "The edit failed.", "num_turns": 3}

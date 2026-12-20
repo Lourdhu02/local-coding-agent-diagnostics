@@ -1,0 +1,7 @@
+task: t02-create-file
+check:
+  passed: true
+expected:
+  outcome: pass
+  file_changes:
+  - NOTICE

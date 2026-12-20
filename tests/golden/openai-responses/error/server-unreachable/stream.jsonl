@@ -1,0 +1,2 @@
+{"type": "thread.started", "thread_id": "t1"}
+{"type": "error", "message": "stream disconnected before completion: error sending request for url (http://model-server:8000/v1/responses)"}

@@ -1,0 +1,15 @@
+task: t01-edit-constant
+process:
+  exit_code: 1
+check:
+  passed: false
+  detail: settings.py is unchanged
+findings:
+- probe: api-surfaces
+  status: problem
+  evidence: OpenAI Responses (/v1/responses) did not answer (HTTP 404), and the selected tool needs it
+  likely_fix: use a server version that serves /v1/responses, or another server.
+expected:
+  outcome: fail
+  category: api-incompatible
+  likely_fix_contains: /v1/responses

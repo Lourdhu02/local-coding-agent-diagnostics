@@ -1,0 +1,16 @@
+task: t19-long-prompt-early-instruction
+process:
+  exit_code: 1
+check:
+  passed: false
+  detail: ACKNOWLEDGED.txt is missing
+findings:
+- probe: context-limit
+  status: problem
+  evidence: the context length is 16384 tokens, below the about 44000 tokens the largest task needs with
+    a tool's system prompt
+  likely_fix: raise the context length setting to at least 44000 tokens.
+expected:
+  outcome: fail
+  category: context-exceeded
+  likely_fix_contains: raise the context length

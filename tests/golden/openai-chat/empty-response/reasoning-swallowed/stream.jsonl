@@ -1,0 +1,2 @@
+{"type": "step_start", "timestamp": 1, "sessionID": "s1", "part": {}}
+{"type": "step_finish", "timestamp": 1, "sessionID": "s1", "part": {"reason": "stop"}}

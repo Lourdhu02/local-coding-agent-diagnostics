@@ -1,0 +1,8 @@
+task: t09-run-and-capture
+check:
+  passed: true
+expected:
+  outcome: pass
+  commands: 1
+  file_changes:
+  - answer.txt

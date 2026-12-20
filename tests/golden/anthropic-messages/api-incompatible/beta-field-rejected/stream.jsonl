@@ -1,0 +1,2 @@
+{"type": "system", "subtype": "init", "model": "qwen3-coder", "tools": ["Bash", "Edit"], "mcp_servers": []}
+{"type": "result", "subtype": "success", "is_error": true, "result": "API Error: 400 {\"error\":{\"message\":\"Unrecognized request argument supplied: context_management\"}}", "num_turns": 1}

@@ -1,0 +1,7 @@
+task: t12-mcp-single-tool
+check:
+  passed: false
+  detail: answer.txt is missing
+expected:
+  outcome: fail
+  category: unknown-tool

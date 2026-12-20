@@ -1,0 +1,13 @@
+task: t20-multi-step-chain
+check:
+  passed: false
+  detail: answer.txt is missing
+findings:
+- probe: reasoning-output
+  status: problem
+  evidence: the reply held reasoning but no content and no tool call
+  likely_fix: check the reasoning parser setting in the server's launch flags.
+expected:
+  outcome: fail
+  category: empty-response
+  likely_fix_contains: reasoning parser

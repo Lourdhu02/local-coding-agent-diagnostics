@@ -1,0 +1,7 @@
+task: t01-edit-constant
+check:
+  passed: false
+  detail: settings.py is unchanged
+expected:
+  outcome: fail
+  category: malformed-tool-call

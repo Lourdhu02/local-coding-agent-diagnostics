@@ -1,0 +1,6 @@
+{"type": "step_start", "timestamp": 1, "sessionID": "s1", "part": {}}
+{"type": "tool_use", "timestamp": 1, "sessionID": "s1", "part": {"tool": "write", "callID": "c1", "state": {"status": "completed", "input": {"filePath": "/workspace/my docs/release notes  v2.md", "content": "Status: final"}, "output": "Wrote file"}}}
+{"type": "step_finish", "timestamp": 1, "sessionID": "s1", "part": {"reason": "tool-calls"}}
+{"type": "step_start", "timestamp": 1, "sessionID": "s1", "part": {}}
+{"type": "text", "timestamp": 1, "sessionID": "s1", "part": {"text": "Updated the release notes."}}
+{"type": "step_finish", "timestamp": 1, "sessionID": "s1", "part": {"reason": "stop"}}

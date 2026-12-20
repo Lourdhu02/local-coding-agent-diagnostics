@@ -1,0 +1,6 @@
+{"type": "step_start", "timestamp": 1, "sessionID": "s1", "part": {}}
+{"type": "tool_use", "timestamp": 1, "sessionID": "s1", "part": {"tool": "edit", "callID": "c1", "state": {"status": "completed", "input": {"filePath": "/workspace/pricing/constants.py", "oldString": "TAX_RATE", "newString": "VAT_RATE"}, "output": "Edited"}}}
+{"type": "step_finish", "timestamp": 1, "sessionID": "s1", "part": {"reason": "tool-calls"}}
+{"type": "step_start", "timestamp": 1, "sessionID": "s1", "part": {}}
+{"type": "text", "timestamp": 1, "sessionID": "s1", "part": {"text": "Renamed the constant."}}
+{"type": "step_finish", "timestamp": 1, "sessionID": "s1", "part": {"reason": "stop"}}

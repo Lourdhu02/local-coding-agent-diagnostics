@@ -1,0 +1,15 @@
+task: t16-subagent-two-edits
+process:
+  exit_code: 1
+check:
+  passed: false
+  detail: motd.txt is unchanged
+findings:
+- probe: slots
+  status: problem
+  evidence: the server has 1 slot(s), fewer than the 2 parallel requests sub-agent tasks can send
+  likely_fix: raise the slot setting to at least 2, or run one task at a time.
+expected:
+  outcome: fail
+  category: server-error
+  likely_fix_contains: slot setting

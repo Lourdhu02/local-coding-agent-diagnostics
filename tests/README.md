@@ -6,7 +6,7 @@ Implements the test plan in [docs/TESTING.md](../docs/TESTING.md). Commands are 
 |---|---|---|
 | [unit/](unit/) | Small tests with no network, agent or server | Yes, Linux, Windows and macOS |
 | [fixtures/](fixtures/) | Checker tests against known-correct and known-wrong workspaces | Yes |
-| [golden/](golden/README.md) | Recorded transcripts and server replies replayed through diagnosis and report | Yes |
+| [golden/](golden/) | Recorded transcripts and server replies replayed through diagnosis and report | Yes |
 | [integration/](integration/README.md) | Real agent, real server; run by hand | No |
 
 ## Naming rules

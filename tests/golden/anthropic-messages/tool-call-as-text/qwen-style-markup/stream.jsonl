@@ -1,0 +1,3 @@
+{"type": "system", "subtype": "init", "model": "qwen3-coder", "tools": ["Bash", "Edit"], "mcp_servers": []}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "<tool_call>\n{\"name\": \"Edit\", \"arguments\": {\"file_path\": \"settings.py\"}}\n</tool_call>"}]}, "parent_tool_use_id": null}
+{"type": "result", "subtype": "success", "is_error": false, "result": "<tool_call>\n{\"name\": \"Edit\", \"arguments\": {\"file_path\": \"settings.py\"}}\n</tool_call>", "num_turns": 1}

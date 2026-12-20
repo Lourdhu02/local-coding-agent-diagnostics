@@ -1,0 +1,9 @@
+task: t10-fix-failing-check
+process:
+  exit_code: 134
+check:
+  passed: false
+  detail: check_counter.py exited with 1
+expected:
+  outcome: fail
+  category: agent-crash

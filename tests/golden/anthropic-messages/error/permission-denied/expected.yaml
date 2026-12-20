@@ -1,0 +1,7 @@
+task: t09-run-and-capture
+check:
+  passed: false
+  detail: answer.txt is missing
+expected:
+  outcome: error
+  category: null

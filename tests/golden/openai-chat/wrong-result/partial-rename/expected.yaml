@@ -1,0 +1,7 @@
+task: t06-rename-symbol-three-files
+check:
+  passed: false
+  detail: pricing/invoice.py still contains 'TAX_RATE'
+expected:
+  outcome: fail
+  category: wrong-result

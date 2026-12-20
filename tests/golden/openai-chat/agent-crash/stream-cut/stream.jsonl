@@ -1,0 +1,2 @@
+{"type": "step_start", "timestamp": 1, "sessionID": "s1", "part": {}}
+{"type": "tool_use", "timestamp": 1, "sessionID": "s1", "part": {"tool": "bash", "callID": "c1", "state": {"status": "error", "input": {"command": "python check_counter.py"}, "output": "", "error": "exit 1", "metadata": {"exit": 1}}}}

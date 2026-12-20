@@ -1,0 +1,8 @@
+task: t09-run-and-capture
+check:
+  passed: false
+  detail: answer.txt holds '0123', expected '3f2a'
+expected:
+  outcome: fail
+  category: wrong-result
+  commands: 0

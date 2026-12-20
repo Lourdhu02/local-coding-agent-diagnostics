@@ -1,0 +1,5 @@
+{"type": "thread.started", "thread_id": "t1"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_1", "type": "file_change", "changes": [{"path": "answer.txt", "kind": "add"}], "status": "completed"}}
+{"type": "item.completed", "item": {"id": "item_2", "type": "agent_message", "text": "Wrote a token."}}
+{"type": "turn.completed"}

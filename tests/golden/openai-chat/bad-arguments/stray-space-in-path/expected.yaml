@@ -1,0 +1,8 @@
+task: t03-edit-path-with-spaces
+check:
+  passed: false
+  detail: my docs/release notes  v2.md exists next to my docs/release notes v2.md
+  hint: bad-arguments
+expected:
+  outcome: fail
+  category: bad-arguments

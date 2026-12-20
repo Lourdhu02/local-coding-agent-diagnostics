@@ -1,0 +1,4 @@
+{"type": "thread.started", "thread_id": "t1"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_1", "type": "command_execution", "command": "cat settings.py", "aggregated_output": "", "exit_code": 0, "status": "completed"}}
+{"type": "error", "message": "unexpected status 500 Internal Server Error"}

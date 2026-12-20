@@ -1,0 +1,9 @@
+task: t20-multi-step-chain
+process:
+  exit_code: 1
+check:
+  passed: false
+  detail: answer.txt is missing
+expected:
+  outcome: fail
+  category: timeout

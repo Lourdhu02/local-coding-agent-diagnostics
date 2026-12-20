@@ -1,0 +1,13 @@
+task: t01-edit-constant
+check:
+  passed: false
+  detail: settings.py is unchanged
+findings:
+- probe: structured-tool-calls
+  status: problem
+  evidence: the tool call came back as text in the message content
+  likely_fix: enable the tool-call parser that matches this model family in the server's launch flags.
+expected:
+  outcome: fail
+  category: tool-call-as-text
+  likely_fix_contains: tool-call parser

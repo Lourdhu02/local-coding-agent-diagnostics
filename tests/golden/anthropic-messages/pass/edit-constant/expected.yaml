@@ -1,0 +1,8 @@
+task: t01-edit-constant
+check:
+  passed: true
+expected:
+  outcome: pass
+  tool_calls: 2
+  file_changes:
+  - settings.py

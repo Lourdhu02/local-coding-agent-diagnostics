@@ -1,0 +1,7 @@
+{"type": "thread.started", "thread_id": "t1"}
+{"type": "turn.started"}
+{"type": "item.completed", "item": {"id": "item_0", "type": "reasoning", "text": "run it"}}
+{"type": "item.completed", "item": {"id": "item_1", "type": "command_execution", "command": "bash -lc 'python make_token.py'", "aggregated_output": "3f2a9c1b0d4e\n", "exit_code": 0, "status": "completed"}}
+{"type": "item.completed", "item": {"id": "item_2", "type": "file_change", "changes": [{"path": "/workspace/answer.txt", "kind": "add"}], "status": "completed"}}
+{"type": "item.completed", "item": {"id": "item_3", "type": "agent_message", "text": "Wrote the token to answer.txt."}}
+{"type": "turn.completed", "usage": {"input_tokens": 100, "output_tokens": 20}}

@@ -1,0 +1,8 @@
+task: t15-subagent-search
+check:
+  passed: true
+expected:
+  outcome: pass
+  subagents: 1
+  file_changes:
+  - answer.txt

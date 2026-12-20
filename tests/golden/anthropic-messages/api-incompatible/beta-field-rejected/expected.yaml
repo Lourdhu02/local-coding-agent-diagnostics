@@ -1,0 +1,9 @@
+task: t01-edit-constant
+process:
+  exit_code: 1
+check:
+  passed: false
+  detail: settings.py is unchanged
+expected:
+  outcome: fail
+  category: api-incompatible
