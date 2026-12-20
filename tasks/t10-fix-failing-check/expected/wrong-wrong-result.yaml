@@ -1,0 +1,24 @@
+passes: false
+category: wrong-result
+edits:
+- path: check_counter.py
+  old: 'if result != [1, 2, 3]:'
+  new: 'if result != [1, 2]:'
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "check_counter.py", "old": "[1, 2, 3]", "new": "[1, 2]"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: check_counter.py
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

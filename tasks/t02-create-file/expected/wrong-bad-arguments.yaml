@@ -1,0 +1,26 @@
+passes: false
+category: bad-arguments
+files:
+  docs/NOTICE: 'Harbour Tide Tables
+
+    Copyright 2026 the Harbour Tide Tables authors
+
+    '
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: write
+  arguments: '{"path": "docs/NOTICE"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: docs/NOTICE
+  change: create
+- kind: end
+  reason: finished
+  text: Done.

@@ -1,0 +1,45 @@
+passes: false
+category: timeout
+process:
+  timed_out: true
+  exit_code: null
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/start.txt"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/kestrel.txt"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/basalt.txt"}'
+  call_id: call-3
+- kind: tool_result
+  call_id: call-3
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/willow.txt"}'
+  call_id: call-4
+- kind: tool_result
+  call_id: call-4
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/garnet.txt"}'
+  call_id: call-5
+- kind: tool_result
+  call_id: call-5
+  status: ok

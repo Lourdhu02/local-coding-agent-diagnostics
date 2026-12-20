@@ -1,0 +1,33 @@
+passes: false
+category: tool-call-as-text
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/start.txt"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/kestrel.txt"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/basalt.txt"}'
+  call_id: call-3
+- kind: tool_result
+  call_id: call-3
+  status: ok
+- kind: assistant_text
+  text: '<tool_call>{"name": "read", "arguments": {"path": "chain/garnet.txt"}}</tool_call>'
+- kind: end
+  reason: finished
+  text: ''

@@ -1,0 +1,25 @@
+passes: false
+category: server-error
+process:
+  exit_code: 1
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: task
+  arguments: '{"description": "accent colour"}'
+  call_id: call-1
+- kind: subagent_start
+  subagent_id: call-1
+- kind: tool_call
+  tool: task
+  arguments: '{"description": "motd"}'
+  call_id: call-2
+- kind: subagent_start
+  subagent_id: call-2
+- kind: api_error
+  http_status: 503
+  error_type: server_error
+  message: 'Service Unavailable: no free slot'

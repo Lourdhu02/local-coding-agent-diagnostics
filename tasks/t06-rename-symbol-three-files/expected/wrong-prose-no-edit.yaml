@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: Rename TAX_RATE to VAT_RATE in constants.py, invoice.py and receipt.py.
+- kind: end
+  reason: finished
+  text: Rename TAX_RATE to VAT_RATE in constants.py, invoice.py and receipt.py.

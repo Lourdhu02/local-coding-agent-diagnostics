@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: 'Set --accent to #0066cc and change spring to autumn.'
+- kind: end
+  reason: finished
+  text: 'Set --accent to #0066cc and change spring to autumn.'

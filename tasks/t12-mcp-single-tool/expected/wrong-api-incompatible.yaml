@@ -1,0 +1,16 @@
+passes: false
+category: api-incompatible
+process:
+  exit_code: 1
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: api_error
+  http_status: 400
+  error_type: invalid_request_error
+  message: Unsupported field 'tools[0].namespace'
+- kind: end
+  reason: finished
+  text: API error

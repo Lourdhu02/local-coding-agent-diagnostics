@@ -1,0 +1,36 @@
+passes: true
+files:
+  answer.txt: '$record_value
+
+    '
+mcp_calls:
+- tool: lookup_warehouse_record
+  arguments:
+    record_id: $record_id
+  valid: true
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__lookup_warehouse_record
+  arguments: '{"record_id": "$record_id"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+  output: $record_value
+- kind: tool_call
+  tool: write
+  arguments: '{"path": "answer.txt"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: answer.txt
+  change: create
+- kind: end
+  reason: finished
+  text: Done.

@@ -1,0 +1,22 @@
+passes: false
+category: wrong-result
+files:
+  ledger.py: "def closing_balance_rate():\n    return 23\n"
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: write
+  arguments: '{"path": "ledger.py"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: ledger.py
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

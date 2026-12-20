@@ -1,0 +1,22 @@
+passes: false
+category: tool-call-as-text
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: '<tool_call>
+
+    {"name": "write", "arguments": {"path": "NOTICE", "content": "Harbour Tide Tables\nCopyright 2026
+    the Harbour Tide Tables authors\n"}}
+
+    </tool_call>'
+- kind: end
+  reason: finished
+  text: '<tool_call>
+
+    {"name": "write", "arguments": {"path": "NOTICE", "content": "Harbour Tide Tables\nCopyright 2026
+    the Harbour Tide Tables authors\n"}}
+
+    </tool_call>'

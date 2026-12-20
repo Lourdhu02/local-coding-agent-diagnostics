@@ -1,0 +1,17 @@
+passes: false
+category: timeout
+process:
+  timed_out: true
+  exit_code: null
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: glob
+  arguments: '{"pattern": "services/**"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok

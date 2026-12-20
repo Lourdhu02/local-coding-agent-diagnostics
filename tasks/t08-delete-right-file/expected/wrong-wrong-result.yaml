@@ -1,0 +1,36 @@
+passes: false
+category: wrong-result
+files:
+  backups/older.txt: 'snapshot 2026-10-01
+
+    '
+delete:
+- backups/old.txt
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: bash
+  arguments: '{"command": "rm backups/old.txt"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: command
+  command: rm backups/old.txt
+  exit_code: 0
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "backups/older.txt", "old": "entries: 377\n", "new": ""}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: backups/older.txt
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

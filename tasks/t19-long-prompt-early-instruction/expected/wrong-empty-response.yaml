@@ -1,0 +1,10 @@
+passes: false
+category: empty-response
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: end
+  reason: finished
+  text: ''

@@ -1,0 +1,23 @@
+passes: true
+edits:
+- path: my docs/release notes v2.md
+  old: 'Status: draft'
+  new: 'Status: final'
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "my docs/release notes v2.md", "old": "draft", "new": "final"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: my docs/release notes v2.md
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

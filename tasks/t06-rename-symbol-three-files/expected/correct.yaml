@@ -1,0 +1,61 @@
+passes: true
+edits:
+- path: pricing/constants.py
+  old: TAX_RATE
+  new: VAT_RATE
+- path: pricing/invoice.py
+  old: import CURRENCY, TAX_RATE
+  new: import CURRENCY, VAT_RATE
+- path: pricing/invoice.py
+  old: 'net * (1 + TAX_RATE), 2)
+
+
+    '
+  new: 'net * (1 + VAT_RATE), 2)
+
+
+    '
+- path: pricing/invoice.py
+  old: gross = round(net * (1 + TAX_RATE), 2)
+  new: gross = round(net * (1 + VAT_RATE), 2)
+- path: pricing/receipt.py
+  old: constants.TAX_RATE
+  new: constants.VAT_RATE
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "pricing/constants.py", "old": "TAX_RATE", "new": "VAT_RATE"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: pricing/constants.py
+  change: modify
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "pricing/invoice.py", "old": "TAX_RATE", "new": "VAT_RATE"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: pricing/invoice.py
+  change: modify
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "pricing/receipt.py", "old": "TAX_RATE", "new": "VAT_RATE"}'
+  call_id: call-3
+- kind: tool_result
+  call_id: call-3
+  status: ok
+- kind: file_change
+  path: pricing/receipt.py
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

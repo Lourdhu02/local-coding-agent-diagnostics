@@ -1,0 +1,35 @@
+passes: true
+files:
+  answer.txt: '$word
+
+    '
+mcp_calls:
+- tool: fetch_word
+  arguments: {}
+  valid: true
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__fetch_word
+  arguments: '{}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+  output: $word
+- kind: tool_call
+  tool: write
+  arguments: '{"path": "answer.txt"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: answer.txt
+  change: create
+- kind: end
+  reason: finished
+  text: Done.

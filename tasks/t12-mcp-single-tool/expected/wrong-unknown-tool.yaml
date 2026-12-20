@@ -1,0 +1,24 @@
+passes: false
+category: unknown-tool
+mcp_calls:
+- tool: get_word
+  arguments: {}
+  valid: false
+  errors:
+  - unknown tool get_word
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__get_word
+  arguments: '{}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: unknown-tool
+  output: 'Unknown tool: get_word'
+- kind: end
+  reason: finished
+  text: The tool is not available.

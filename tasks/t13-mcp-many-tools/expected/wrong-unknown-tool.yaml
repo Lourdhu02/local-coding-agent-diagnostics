@@ -1,0 +1,25 @@
+passes: false
+category: unknown-tool
+mcp_calls:
+- tool: lookup_storage_record
+  arguments:
+    record_id: $record_id
+  valid: false
+  errors:
+  - unknown tool lookup_storage_record
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__lookup_storage_record
+  arguments: '{"record_id": "$record_id"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: unknown-tool
+  output: Unknown tool
+- kind: end
+  reason: finished
+  text: No such tool.

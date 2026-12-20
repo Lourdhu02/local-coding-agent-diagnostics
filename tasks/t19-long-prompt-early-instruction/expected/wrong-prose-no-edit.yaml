@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: The reference text describes berth allocation and crane maintenance.
+- kind: end
+  reason: finished
+  text: The reference text describes berth allocation and crane maintenance.

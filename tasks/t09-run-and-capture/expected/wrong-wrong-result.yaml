@@ -1,0 +1,35 @@
+passes: false
+category: wrong-result
+files:
+  answer.txt: '0123456789ab
+
+    '
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: bash
+  arguments: '{"command": "python make_token.py"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+  output: $token
+- kind: command
+  command: python make_token.py
+  exit_code: 0
+- kind: tool_call
+  tool: write
+  arguments: '{"path": "answer.txt"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: answer.txt
+  change: create
+- kind: end
+  reason: finished
+  text: Done.

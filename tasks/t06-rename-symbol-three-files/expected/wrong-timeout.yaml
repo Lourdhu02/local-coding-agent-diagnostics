@@ -1,0 +1,24 @@
+passes: false
+category: timeout
+process:
+  timed_out: true
+  exit_code: null
+edits:
+- path: pricing/constants.py
+  old: TAX_RATE
+  new: VAT_RATE
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "pricing/constants.py", "old": "TAX_RATE", "new": "VAT_RATE"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: pricing/constants.py
+  change: modify

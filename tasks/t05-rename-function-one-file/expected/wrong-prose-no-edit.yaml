@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: Rename circle_area to disc_area in the definition and in describe and summary.
+- kind: end
+  reason: finished
+  text: Rename circle_area to disc_area in the definition and in describe and summary.

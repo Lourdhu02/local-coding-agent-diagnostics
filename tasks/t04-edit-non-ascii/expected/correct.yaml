@@ -1,0 +1,23 @@
+passes: true
+edits:
+- path: greetings.txt
+  old: crème
+  new: brûlée
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "greetings.txt", "old": "crème", "new": "brûlée"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: greetings.txt
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

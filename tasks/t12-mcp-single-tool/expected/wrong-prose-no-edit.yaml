@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: I do not have a way to fetch the word.
+- kind: end
+  reason: finished
+  text: I do not have a way to fetch the word.

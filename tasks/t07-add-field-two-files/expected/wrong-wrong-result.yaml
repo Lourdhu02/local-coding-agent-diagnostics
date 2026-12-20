@@ -1,0 +1,25 @@
+passes: false
+category: wrong-result
+edits:
+- path: schema.json
+  old: '{"name": "email", "type": "string", "default": ""}'
+  new: "{\"name\": \"email\", \"type\": \"string\", \"default\": \"\"},\n    {\"name\": \"loyalty_tier\"\
+    , \"type\": \"string\", \"default\": \"bronze\"}"
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "schema.json", "old": "email", "new": "loyalty_tier"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: schema.json
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

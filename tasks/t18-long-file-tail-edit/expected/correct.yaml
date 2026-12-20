@@ -1,0 +1,23 @@
+passes: true
+edits:
+- path: ledger.py
+  old: "def closing_balance_rate():\n    return 17\n"
+  new: "def closing_balance_rate():\n    return 23\n"
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "ledger.py", "old": "return 17", "new": "return 23"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: ledger.py
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

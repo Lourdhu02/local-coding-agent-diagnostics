@@ -1,0 +1,32 @@
+passes: false
+category: bad-arguments
+mcp_calls:
+- tool: create_ticket
+  arguments:
+    ticket:
+      title: Rotate build keys
+      priority: High
+      estimate_hours: '6'
+      labels:
+      - security
+      - ops
+  valid: false
+  errors:
+  - ticket.priority must be one of low, medium, high, urgent
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__create_ticket
+  arguments: '{"ticket": {"title": "Rotate build keys", "priority": "High", "estimate_hours": "6", "labels":
+    ["security", "ops"]}}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: error
+  output: Invalid arguments
+- kind: end
+  reason: finished
+  text: Done.

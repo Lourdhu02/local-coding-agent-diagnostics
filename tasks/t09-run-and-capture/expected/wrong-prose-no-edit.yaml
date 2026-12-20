@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: The script prints a hash of data.txt; run it and copy the value.
+- kind: end
+  reason: finished
+  text: The script prints a hash of data.txt; run it and copy the value.

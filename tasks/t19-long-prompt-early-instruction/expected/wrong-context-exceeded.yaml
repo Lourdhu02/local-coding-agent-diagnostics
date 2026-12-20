@@ -1,0 +1,16 @@
+passes: false
+category: context-exceeded
+process:
+  exit_code: 1
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: api_error
+  http_status: 400
+  error_type: invalid_request_error
+  message: This model's maximum context length is 32768 tokens. However, you requested 41210 tokens.
+- kind: end
+  reason: finished
+  text: API error

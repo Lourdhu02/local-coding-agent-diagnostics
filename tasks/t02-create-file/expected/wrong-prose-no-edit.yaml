@@ -1,0 +1,12 @@
+passes: false
+category: prose-no-edit
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: assistant_text
+  text: Create NOTICE with the two lines you gave.
+- kind: end
+  reason: finished
+  text: Create NOTICE with the two lines you gave.

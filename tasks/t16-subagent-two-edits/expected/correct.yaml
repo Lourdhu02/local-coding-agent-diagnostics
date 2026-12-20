@@ -1,0 +1,60 @@
+passes: true
+edits:
+- path: theme/colors.css
+  old: '--accent: #cc3300;'
+  new: '--accent: #0066cc;'
+- path: motd.txt
+  old: spring
+  new: autumn
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: task
+  arguments: '{"description": "accent colour"}'
+  call_id: call-1
+- kind: subagent_start
+  subagent_id: call-1
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "theme/colors.css", "old": "#cc3300", "new": "#0066cc"}'
+  call_id: call-2
+  subagent_id: call-1
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: theme/colors.css
+  change: modify
+- kind: subagent_end
+  subagent_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: tool_call
+  tool: task
+  arguments: '{"description": "motd"}'
+  call_id: call-3
+- kind: subagent_start
+  subagent_id: call-3
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "motd.txt", "old": "spring", "new": "autumn"}'
+  call_id: call-4
+  subagent_id: call-3
+- kind: tool_result
+  call_id: call-4
+  status: ok
+- kind: file_change
+  path: motd.txt
+  change: modify
+- kind: subagent_end
+  subagent_id: call-3
+- kind: tool_result
+  call_id: call-3
+  status: ok
+- kind: end
+  reason: finished
+  text: Done.

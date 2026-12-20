@@ -1,0 +1,16 @@
+passes: false
+category: timeout
+process:
+  timed_out: true
+  exit_code: null
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: task
+  arguments: '{"description": "search notes"}'
+  call_id: call-1
+- kind: subagent_start
+  subagent_id: call-1

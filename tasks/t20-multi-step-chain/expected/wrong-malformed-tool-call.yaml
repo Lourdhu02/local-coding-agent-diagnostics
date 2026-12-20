@@ -1,0 +1,46 @@
+passes: false
+category: malformed-tool-call
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/start.txt"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/kestrel.txt"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/basalt.txt"}'
+  call_id: call-3
+- kind: tool_result
+  call_id: call-3
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/willow.txt"}'
+  call_id: call-4
+- kind: tool_result
+  call_id: call-4
+  status: ok
+- kind: tool_call
+  tool: read
+  arguments: '{"path": "chain/thistle.txt"'
+  call_id: call-5
+- kind: tool_result
+  call_id: call-5
+  status: invalid-arguments
+  output: could not parse the tool arguments
+- kind: end
+  reason: finished
+  text: Stopped.

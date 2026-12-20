@@ -1,0 +1,18 @@
+passes: false
+category: malformed-tool-call
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__lookup_warehouse_record
+  arguments: '{"record_id": "$record_id"'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: invalid-arguments
+  output: could not parse the tool arguments
+- kind: end
+  reason: finished
+  text: I could not complete the change.

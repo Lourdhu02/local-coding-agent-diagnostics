@@ -1,0 +1,25 @@
+passes: false
+category: bad-arguments
+delete:
+- backups/old.txt.keep
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: bash
+  arguments: '{"command": "rm backups/old.txt.keep"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: command
+  command: rm backups/old.txt.keep
+  exit_code: 0
+- kind: file_change
+  path: backups/old.txt.keep
+  change: delete
+- kind: end
+  reason: finished
+  text: Done.

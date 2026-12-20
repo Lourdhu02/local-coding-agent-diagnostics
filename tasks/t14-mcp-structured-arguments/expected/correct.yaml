@@ -1,0 +1,29 @@
+passes: true
+mcp_calls:
+- tool: create_ticket
+  arguments:
+    ticket:
+      title: Rotate build keys
+      priority: high
+      estimate_hours: 6
+      labels:
+      - security
+      - ops
+  valid: true
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: mcp__tasktools__create_ticket
+  arguments: '{"ticket": {"title": "Rotate build keys", "priority": "high", "estimate_hours": 6, "labels":
+    ["security", "ops"]}}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+  output: Created ticket T-1
+- kind: end
+  reason: finished
+  text: Done.

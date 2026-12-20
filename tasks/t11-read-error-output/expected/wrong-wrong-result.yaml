@@ -1,0 +1,40 @@
+passes: false
+category: wrong-result
+edits:
+- path: config.ini
+  old: 'title = Weekly harbour traffic
+
+    '
+  new: 'title = Weekly harbour traffic
+
+    output_format = json
+
+    '
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: bash
+  arguments: '{"command": "python report.py"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: error
+- kind: command
+  command: python report.py
+  exit_code: 2
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "config.ini", "old": "title", "new": "output_format"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: config.ini
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

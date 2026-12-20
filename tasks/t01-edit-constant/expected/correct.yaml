@@ -1,0 +1,23 @@
+passes: true
+edits:
+- path: settings.py
+  old: TIMEOUT_SECONDS = 30
+  new: TIMEOUT_SECONDS = 45
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "settings.py", "old": "TIMEOUT_SECONDS = 30", "new": "TIMEOUT_SECONDS = 45"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: settings.py
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

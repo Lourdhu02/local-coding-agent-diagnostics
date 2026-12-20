@@ -1,0 +1,29 @@
+passes: true
+edits:
+- path: geometry.py
+  old: def circle_area(
+  new: def disc_area(
+- path: geometry.py
+  old: area = circle_area(
+  new: area = disc_area(
+- path: geometry.py
+  old: round(circle_area(
+  new: round(disc_area(
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "geometry.py", "old": "circle_area", "new": "disc_area"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: geometry.py
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.

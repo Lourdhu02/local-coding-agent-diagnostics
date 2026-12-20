@@ -1,0 +1,39 @@
+passes: false
+category: wrong-result
+edits:
+- path: services/billing/workers/export.ini
+  old: enable_legacy_export = true
+  new: enable_legacy_export = false
+- path: services/auth/api/defaults.ini
+  old: '[defaults]'
+  new: '[defaults]
+
+    enable_legacy_export = false'
+events:
+- kind: start
+  agent: fixture
+  model: fixture-model
+  api_surface: openai-chat
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "services/billing/workers/export.ini", "old": "true", "new": "false"}'
+  call_id: call-1
+- kind: tool_result
+  call_id: call-1
+  status: ok
+- kind: file_change
+  path: services/billing/workers/export.ini
+  change: modify
+- kind: tool_call
+  tool: edit
+  arguments: '{"path": "services/auth/api/defaults.ini", "old": "[defaults]", "new": "[defaults]"}'
+  call_id: call-2
+- kind: tool_result
+  call_id: call-2
+  status: ok
+- kind: file_change
+  path: services/auth/api/defaults.ini
+  change: modify
+- kind: end
+  reason: finished
+  text: Done.
